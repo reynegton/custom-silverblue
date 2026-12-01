@@ -33,7 +33,7 @@ Instaladas diretamente em `/usr/share/gnome-shell/extensions/`, ativas globalmen
 
 ### 3. Banco de Dados Dconf do Sistema Compilado (`00-custom-gnome`)
 - Tema escuro preferencial (`prefer-dark`) com estilo Adwaita Dark.
-- Renderização e nitidez de fontes com antialiasing subpixel **RGBA** (`rgba`/`rgb`).
+- Renderização e nitidez de fontes com antialiasing subpixel **RGBA** (`rgba`/`rgb`) e fonte **MesloLGS NF** (Powerlevel10k / Nerd Font) instalada globalmente em `/usr/share/fonts/meslo-lgs-nf/`.
 - Sensores calibrados no Vitals com taxa de atualização de **5 segundos** (evita micro-travas no laço do GJS).
 - Desativação do background autônomo da GNOME Software no boot (economia de ~500 MB de RAM e 100% de CPU no primeiro minuto).
 - Otimização do Tracker/Localsearch restrito às pastas de mídia do usuário.
@@ -44,6 +44,7 @@ Instaladas diretamente em `/usr/share/gnome-shell/extensions/`, ativas globalmen
   - *Global:* Integração visual forçando `Breeze Dark` e fontes nativas `Adwaita Sans` para qualquer Flatpak Qt/KDE.
   - *Google Chrome:* Aceleração por hardware VA-API, pipeline Wayland, acesso às pastas do usuário e vínculo automático de ícones (`user-tmpfiles.d`) em `~/.var/app/com.google.Chrome/data/icons -> ~/.local/share/icons` para WebApps/PWAs.
   - *Thincast Client:* Cursor Adwaita normalizado (tamanho 24) para sincronização perfeita de ponteiro no RDP.
+  - *Obsidian:* Permissão `org.freedesktop.Flatpak=talk` (para `flatpak-spawn --host` em terminais integrados como o Termy) e integração com autenticação do GitHub CLI (`user-tmpfiles.d` + `GIT_CONFIG_*` para `/app/bin/gh`).
 
 ### 5. Kernel, Memória & Rede
 - **ZRAM 1:1 com LZ4:** Compactação em memória física com algoritmo **`lz4`** (~3 GB/s de descompressão, ideal para processadores dual-core).

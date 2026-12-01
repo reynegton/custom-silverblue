@@ -55,19 +55,28 @@ RUN dnf -y install \
     f44-backgrounds-gnome \
     && dnf clean all
 
-# 3. Garantir grupo adbusers para depuração Android
+# 3. Instalar fonte MesloLGS NF (Powerlevel10k / Nerd Font) globalmente no sistema
+RUN install -d -m 0755 /usr/share/fonts/meslo-lgs-nf && \
+    curl -fsSL -o "/usr/share/fonts/meslo-lgs-nf/MesloLGS NF Regular.ttf" "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf" && \
+    curl -fsSL -o "/usr/share/fonts/meslo-lgs-nf/MesloLGS NF Bold.ttf" "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf" && \
+    curl -fsSL -o "/usr/share/fonts/meslo-lgs-nf/MesloLGS NF Italic.ttf" "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Italic.ttf" && \
+    curl -fsSL -o "/usr/share/fonts/meslo-lgs-nf/MesloLGS NF Bold Italic.ttf" "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold%20Italic.ttf" && \
+    chmod 0644 /usr/share/fonts/meslo-lgs-nf/*.ttf && \
+    fc-cache -f /usr/share/fonts/meslo-lgs-nf
+
+# 4. Garantir grupo adbusers para depuração Android
 RUN groupadd -r adbusers || true
 
-# 4. Copiar árvore de arquivos e customizações do sistema (rootfs)
+# 5. Copiar árvore de arquivos e customizações do sistema (rootfs)
 COPY rootfs/ /
 
-# 5. Ajustar permissões dos scripts executáveis
+# 6. Ajustar permissões dos scripts executáveis
 RUN chmod +x /usr/bin/flatpak-provisioning.sh /usr/bin/clean.sh /usr/bin/memory_clean.sh
 
-# 6. Compilar os esquemas GSettings do GNOME e gerar o banco Dconf do sistema
+# 7. Compilar os esquemas GSettings do GNOME e gerar o banco Dconf do sistema
 RUN glib-compile-schemas /usr/share/glib-2.0/schemas && dconf update
 
-# 7. Desativar / Mascarar serviços desnecessários para poupar bateria e recursos
+# 8. Desativar / Mascarar serviços desnecessários para poupar bateria e recursos
 RUN systemctl mask \
     fedora-atomic-desktop-appstream-cache-refresh.service \
     ModemManager.service \
@@ -77,7 +86,7 @@ RUN systemctl mask \
     auditd.service \
     passim.service
 
-# 8. Habilitar serviços e timers essenciais de manutenção e otimização
+# 9. Habilitar serviços e timers essenciais de manutenção e otimização
 RUN systemctl enable \
     thermald.service \
     sysstat.service \
@@ -86,5 +95,5 @@ RUN systemctl enable \
     flatpak-provisioning.service \
     && systemctl --global enable oo7-daemon.service || true
 
-# 9. Finalizar o commit do OSTree para o bootc / rpm-ostree
+# 10. Finalizar o commit do OSTree para o bootc / rpm-ostree
 RUN ostree container commit
