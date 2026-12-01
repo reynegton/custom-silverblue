@@ -14,3 +14,12 @@ grep -vE '^\s*#|^\s*$' "$LIST_FILE" | while read -r app; do
         flatpak install --system -y --noninteractive flathub "$app" 2>/dev/null || true
     fi
 done
+
+# Sincroniza overrides declarativos de /etc/flatpak/overrides para o diretório real do Flatpak
+if [ -d /etc/flatpak/overrides ]; then
+    install -d /var/lib/flatpak/overrides
+    for override_file in /etc/flatpak/overrides/*; do
+        [ -f "$override_file" ] || continue
+        cp -f "$override_file" /var/lib/flatpak/overrides/
+    done
+fi
