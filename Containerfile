@@ -17,6 +17,7 @@ RUN dnf -y remove firefox firefox-langpacks || true
 RUN dnf -y install \
     adw-gtk3-theme \
     android-tools \
+    dialog \
     distrobox \
     fastfetch \
     ffmpegthumbnailer \
@@ -26,6 +27,7 @@ RUN dnf -y install \
     lm_sensors \
     nethogs \
     rEFInd \
+    sshpass \
     steam-devices \
     sysstat \
     zsh \
