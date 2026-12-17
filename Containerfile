@@ -66,6 +66,13 @@ RUN install -d -m 0755 /usr/share/fonts/meslo-lgs-nf && \
     chmod 0644 /usr/share/fonts/meslo-lgs-nf/*.ttf && \
     fc-cache -f /usr/share/fonts/meslo-lgs-nf
 
+# 3.1 Instalar Topgrade globalmente em /usr/bin/topgrade (binário oficial)
+RUN TOPGRADE_TAG="$(curl -fsSL https://api.github.com/repos/topgrade-rs/topgrade/releases/latest | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1)" && \
+    test -n "$TOPGRADE_TAG" && \
+    curl -fsSL "https://github.com/topgrade-rs/topgrade/releases/download/${TOPGRADE_TAG}/topgrade-${TOPGRADE_TAG}-x86_64-unknown-linux-gnu.tar.gz" | \
+    tar -xz -C /usr/bin topgrade && \
+    chmod 0755 /usr/bin/topgrade
+
 # 4. Garantir grupo adbusers para depuração Android
 RUN groupadd -r adbusers || true
 
