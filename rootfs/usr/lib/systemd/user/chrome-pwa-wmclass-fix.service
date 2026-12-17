@@ -1,0 +1,11 @@
+[Unit]
+Description=Corrige StartupWMClass (Wayland) em WebApps/PWAs do Google Chrome
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 0.5
+ExecStart=/usr/bin/chrome-pwa-wmclass-fix.sh
+Nice=10
+
+[Install]
+WantedBy=default.target

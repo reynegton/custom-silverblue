@@ -73,7 +73,7 @@ RUN groupadd -r adbusers || true
 COPY rootfs/ /
 
 # 6. Ajustar permissões dos scripts executáveis
-RUN chmod +x /usr/bin/flatpak-provisioning.sh /usr/bin/clean.sh /usr/bin/memory_clean.sh
+RUN chmod +x /usr/bin/flatpak-provisioning.sh /usr/bin/clean.sh /usr/bin/memory_clean.sh /usr/bin/chrome-pwa-wmclass-fix.sh
 
 # 7. Compilar os esquemas GSettings do GNOME e gerar o banco Dconf do sistema
 RUN glib-compile-schemas /usr/share/glib-2.0/schemas && dconf update
@@ -95,7 +95,7 @@ RUN systemctl enable \
     fstrim.timer \
     rpm-ostreed-automatic.timer \
     flatpak-provisioning.service \
-    && systemctl --global enable oo7-daemon.service || true
+    && systemctl --global enable oo7-daemon.service chrome-pwa-wmclass-fix.path chrome-pwa-wmclass-fix.service || true
 
 # 10. Finalizar o commit do OSTree para o bootc / rpm-ostree
 RUN ostree container commit

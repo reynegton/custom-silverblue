@@ -1,0 +1,13 @@
+[Unit]
+Description=Monitora novos WebApps/PWAs do Google Chrome em ~/.local/share/applications
+
+[Path]
+PathChanged=%h/.local/share/applications
+MakeDirectory=yes
+DirectoryMode=0700
+TriggerLimitIntervalSec=5s
+TriggerLimitBurst=20
+Unit=chrome-pwa-wmclass-fix.service
+
+[Install]
+WantedBy=default.target
